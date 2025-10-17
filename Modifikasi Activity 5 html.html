@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form Reservasi Hotel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+<h1>Reservation Hotel Room</h1>
+<form id="formReservasi" onsubmit="return cekForm()">
+<!-- Personal Data Section -->
+<div class="form-section">
+<h2>Personal Data</h2>
+<div class="form-group">
+<label for="name">Name:</label>
+<input type="text" id="name" name="name" placeholder="Masukkan nama Anda" />
+</div>
+<div class="form-group">
+<label>Gender:</label>
+<div class="radio-group">
+<input type="radio" id="male" name="gender" value="male">
+<label for="male">Male</label>
+<input type="radio" id="female" name="gender" value="female">
+<label for="female">Female</label>
+</div>
+</div>
+<div class="form-group">
+<label for="email">Email Address:</label>
+<input type="email" id="email" name="email" placeholder="contoh@email.com" />
+</div>
+<div class="form-group">
+<label for="telepon">Telephone:</label>
+<input type="text" id="telepon" name="telepon" placeholder="08xxxxxxxxxx" />
+</div>
+<div class="form-group">
+<label for="trip">Trip Number:</label>
+<input type="text" id="trip" name="trip" placeholder="Nomor perjalanan" />
+</div>
+</div>
+<div class="separator"></div>
+<!-- Reservation Room Form Section -->
+<div class="form-section">
+<h2>Reservation Room Form</h2>
+<div class="form-group">
+<label for="reservationName">Reservation Name:</label>
+<input type="text" id="reservationName" name="reservationName" placeholder="Nama reservasi" />
+</div>
+<div class="form-group">
+<label for="bookletDate">Booklet Date:</label>
+<input type="date" id="bookletDate" name="bookletDate" />
+</div>
+<div class="form-group">
+<label for="roomType">Room Type:</label>
+<select id="roomType" name="roomType">
+<option value="">-- Select Room Type --</option>
+<option value="single">Single Room</option>
+<option value="double">Double Room</option>
+<option value="suite">Suite Room</option>
+<option value="deluxe">Deluxe Room</option>
+</select>
+</div>
+<div class="form-group">
+<label for="bedType">Bed Type:</label>
+<select id="bedType" name="bedType">
+<option value="">-- Select Bed Type --</option>
+<option value="single">Single Bed</option>
+<option value="double">Double Bed</option>
+<option value="twin">Twin Beds</option>
+<option value="queen">Queen Bed</option>
+<option value="king">King Bed</option>
+</select>
+</div>
+<div class="form-group">
+<label for="lantai">Lantai yang diinginkan:</label>
+<select id="lantai" name="lantai">
+<option value="">-- Pilih Lantai --</option>
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+<option value="5">5</option>
+</select>
+</div>
+<div class="form-group">
+<label for="view">Pemandangan dari jendela:</label>
+<select id="view" name="view">
+<option value="">-- Pilih Pemandangan --</option>
+<option value="jalan">Jalan Raya</option>
+<option value="taman">Taman</option>
+<option value="pegunungan">Pegunungan</option>
+<option value="kolam">Kolam Renang</option>
+</select>
+</div>
+<div class="form-group">
+<label for="smoking">Tipe kamar:</label>
+<select id="smoking" name="smoking">
+<option value="">-- Pilih Tipe Kamar --</option>
+<option value="non">Non Smoking</option>
+<option value="smoking">Smoking</option>
+</select>
+</div>
+<div class="form-group">
+<label for="checkintime">Waktu Check-in:</label>
+<select id="checkintime" name="checkintime">
+<option value="">-- Pilih Waktu --</option>
+<option value="awal">Lebih awal</option>
+<option value="normal">Jam 2 siang</option>
+</select>
+</div>
+<div class="form-group">
+<label>Breakfast:</label>
+<div class="radio-group">
+<input type="radio" id="withBreakfast" name="breakfast" value="with">
+<label for="withBreakfast">With Breakfast</label>
+<input type="radio" id="withoutBreakfast" name="breakfast" value="without">
+<label for="withoutBreakfast">Without Breakfast</label>
+</div>
+</div>
+</div>
+<div class="separator"></div>
+<!-- Payment Section -->
+<div class="form-section">
+<h2>Payment</h2>
+<div class="form-group">
+<label for="checkin">Check in Date:</label>
+<input type="date" id="checkin" name="checkin" />
+</div>
+<div class="form-group">
+<label for="checkout">Check out Date:</label>
+<input type="date" id="checkout" name="checkout" />
+</div>
+<div class="form-group">
+<label for="paymentMethod">Payment Method:</label>
+<select id="paymentMethod" name="paymentMethod">
+<option value="">-- Select Payment Method --</option>
+<option value="credit">Credit Card</option>
+<option value="debit">Debit Card</option>
+<option value="cash">Cash</option>
+<option value="transfer">Bank Transfer</option>
+</select>
+</div>
+</div>
+<button type="submit" class="submit-btn">Submit</button>
+</form>
+<p id="pesan"></p>
+</div>
+<script>
+
+        function cekForm() {
+
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const telepon = document.getElementById("telepon").value.trim();
+            const trip = document.getElementById("trip").value.trim();
+            const reservationName = document.getElementById("reservationName").value.trim();
+            const bookletDate = document.getElementById("bookletDate").value;
+            const roomType = document.getElementById("roomType").value;
+            const bedType = document.getElementById("bedType").value;
+            const lantai = document.getElementById("lantai").value;
+            const view = document.getElementById("view").value;
+            const smoking = document.getElementById("smoking").value;
+            const checkintime = document.getElementById("checkintime").value;
+            const checkin = document.getElementById("checkin").value;
+            const checkout = document.getElementById("checkout").value;
+            const paymentMethod = document.getElementById("paymentMethod").value;
+            const pesan = document.getElementById("pesan");
+            const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+            const genderSelected = document.querySelector('input[name="gender"]:checked');
+            
+            const breakfastSelected = document.querySelector('input[name="breakfast"]:checked');
+
+            if (!name || !email || !telepon || !trip || !reservationName || !bookletDate || 
+                !roomType || !bedType || !lantai || !view || !smoking || !checkintime || 
+                !checkin || !checkout || !paymentMethod || !genderSelected || !breakfastSelected) {
+                pesan.textContent = "Harap isi semua kolom penting!";
+                pesan.className = "warning";
+
+                return false;
+
+            }
+
+            if (!email.match(emailPattern)) {
+                pesan.textContent = "Format email salah!";
+                pesan.className = "error";
+                return false;
+
+            }
+
+            pesan.textContent = "Reservasi Anda berhasil dikirim!";
+            pesan.className = "success";
+            return false;
+
+        }
+</script>
+</body>
+</html>
